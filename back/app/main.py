@@ -2,11 +2,11 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api.v1.router import api_router
+from app.api.router import api_router
 from app.core.config import settings
 from app.core.exceptions import AppError
 
-app = FastAPI(title="Shop API")
+app = FastAPI(title=settings.app_name)
 
 app.add_middleware(
 	CORSMiddleware,
@@ -27,4 +27,4 @@ def health():
 	return {"status": "ok"}
 
 
-# app.include_router(api_router, prefix="/api/v1")
+app.include_router(api_router, prefix="/api/v1")

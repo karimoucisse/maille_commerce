@@ -1,20 +1,18 @@
 # engine + get_db
+from collections.abc import Iterator
+
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import Session, sessionmaker
 
-from app.core.config import get_settings
-from app.db.base import Base
+from app.core.config import settings
 
-settings = get_settings()
-database_url = f"postgresql+psycopg://{settings.postgres_user}:{settings.postgres_password}@{settings.postgres_host}:{settings.postgres_port}/{settings.postgres_db}"
-engine = create_engine(database_url, pool_pre_ping=True)
+engine = create_engine(settings.database_url, pool_pre_ping=True)
 SessionLocal = sessionmaker(bind=engine, autoflush=False)
 
+# Le schéma est géré uniquement par Alembic (pas de create_all ici).
 
-Base.metadata.create_all(bind=engine)
 
-
-def get_db():
+def get_db() -> Iterator[Session]:
 	db = SessionLocal()
 	try:
 		yield db

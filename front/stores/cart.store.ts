@@ -1,13 +1,13 @@
-import type { CartLine } from "@/types/product";
+import type { CartLine } from "@/types/index";
 import { create } from "zustand";
 import { MAX_QUANTITY } from "@/lib/constants";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 type CartState = {
   lines: CartLine[];
-  addItem: (productId: string, quantity?: number) => void;
-  setQuantity: (productId: string, quantity: number) => void;
-  removeItem: (productId: string) => void;
+  addItem: (productId: number, quantity?: number) => void;
+  setQuantity: (productId: number, quantity: number) => void;
+  removeItem: (productId: number) => void;
   clear: () => void;
 };
 

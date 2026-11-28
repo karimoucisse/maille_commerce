@@ -4,18 +4,32 @@ services:
     container_name: shop_db
     restart: unless-stopped
     environment:
-      POSTGRES_USER: shop_user
-      POSTGRES_PASSWORD: un_mot_de_passe_a_toi
-      POSTGRES_DB: shop_db
+      POSTGRES_USER: ${CM_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${CM_POSTGRES_PASSWORD}
+      POSTGRES_DB: ${CM_POSTGRES_DB}
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U shop_user -d shop_db"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 5
+
+  api:
+    build: .
+    container_name: shop_api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      CM_POSTGRES_HOST: db   # dans le réseau Docker, la base s'appelle "db"
+      CM_POSTGRES_PORT: "5432"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   pgdata:

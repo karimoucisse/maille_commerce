@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { getProductById } from "@/data/products";
 import { useCartStore } from "@/stores/cart.store";
-import type { CartItem } from "@/types/product";
+import type { CartItem } from "@/types/index";
 
 /** Lignes du panier jointes aux produits. Ignore les ids devenus inconnus. */
 export function useCartItems(): CartItem[] {

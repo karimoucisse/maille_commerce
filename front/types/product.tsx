@@ -2,11 +2,12 @@ export type Product = {
   id: string;
   slug: string;
   name: string;
-  colorLabel: string;
+  color: string;
   price: number;
-  image: string;
+  size: string;
+  stock: number;
   description: string;
-  featured?: boolean;
+  created_at: string;
 };
 
 export type CartLine = {

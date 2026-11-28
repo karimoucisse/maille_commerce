@@ -1,6 +1,6 @@
 // Product.tsx
 import Image from "next/image";
-import { Product } from "@/types/product";
+import { Product } from "@/types/index";
 import Link from "next/link";
 
 type Props = {
@@ -14,7 +14,7 @@ const ProductCard = ({ product, priority = false }: Props) => {
       <div className="flex w-full flex-col gap-2">
         <div className="relative aspect-square w-full overflow-hidden rounded-md cursor-pointer">
           <Image
-            src={product.image}
+            src={`/products/${product.slug}.jpg`}
             alt={product.name}
             fill
             priority={priority}
@@ -23,7 +23,7 @@ const ProductCard = ({ product, priority = false }: Props) => {
             className="object-cover transition-transform duration-500 hover:scale-[1.03]"
           />
         </div>
-        <div >
+        <div>
           <h2 className="text-lg sm:text-xl font-semibold">{product.name}</h2>
           <p className="text-sm text-zinc-500">€{product.price}</p>
         </div>

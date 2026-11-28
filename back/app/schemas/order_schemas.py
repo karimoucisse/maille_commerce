@@ -27,10 +27,17 @@ class OrderOut(BaseModel):
 	model_config = ConfigDict(from_attributes=True)
 
 	id: int
+	user_id: int
 	status: OrderStatus
 	total_cents: int
+	shipping_name: str
+	shipping_address: str
+	shipping_postal_code: str
+	shipping_city: str
+	shipping_country: str
 	created_at: datetime
 	items: list[OrderItemOut]
+
 
 class OrderStatusUpdate(BaseModel):
 	status: OrderStatus

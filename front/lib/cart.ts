@@ -1,5 +1,5 @@
 import { SHIPPING_FEE } from "@/lib/constants";
-import type { CartItem } from "@/types/product";
+import type { CartItem } from "@/types/index";
 
 export type CartTotals = {
   itemCount: number;

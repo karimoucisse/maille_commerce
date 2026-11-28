@@ -1,4 +1,3 @@
-# Base déclarative + import des modèles
 from sqlalchemy.orm import DeclarativeBase
 
 

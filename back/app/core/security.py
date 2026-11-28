@@ -6,7 +6,7 @@ from pwdlib import PasswordHash
 
 from app.core.config import settings
 
-_password_hash = PasswordHash.recommended()   # Argon2
+_password_hash = PasswordHash.recommended()  # Argon2
 
 
 def hash_password(password: str) -> str:

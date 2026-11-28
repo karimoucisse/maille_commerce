@@ -1,4 +1,6 @@
 class AppError(Exception):
+	"""Erreur métier : convertie en réponse JSON par le handler de main.py."""
+
 	status_code = 400
 
 	def __init__(self, detail: str):

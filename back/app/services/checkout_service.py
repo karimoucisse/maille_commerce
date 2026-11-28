@@ -1,35 +1,31 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
+from app.core.exceptions import AppError, ConflictError
 from app.models.cart import Cart
 from app.models.order import Order, OrderItem, OrderStatus
 from app.models.product import Product
 from app.schemas.order_schemas import CheckoutRequest
 
 
-class CheckoutError(Exception):
-	"""Erreur métier du checkout."""
+class EmptyCartError(AppError):
+	status_code = 400
 
 
-class EmptyCartError(CheckoutError):
-	pass
-
-
-class InsufficientStockError(CheckoutError):
+class InsufficientStockError(ConflictError):
 	def __init__(self, product_name: str, available: int):
-		self.product_name = product_name
-		self.available = available
-		super().__init__(
-			f"Stock insuffisant pour « {product_name} » (disponible : {available})"
-		)
+		super().__init__(f"Stock insuffisant pour « {product_name} » (disponible : {available})")
 
 
 def checkout(db: Session, user_id: int, data: CheckoutRequest) -> Order:
 	try:
+		# Verrou sur le panier : deux checkouts simultanés ne peuvent pas passer ensemble.
+		# Le second attendra, puis trouvera un panier vide.
 		cart = db.scalars(
 			select(Cart)
 			.where(Cart.user_id == user_id)
 			.options(selectinload(Cart.items))
+			.with_for_update()
 		).first()
 		if cart is None or not cart.items:
 			raise EmptyCartError("Le panier est vide")
@@ -54,7 +50,7 @@ def checkout(db: Session, user_id: int, data: CheckoutRequest) -> Order:
 			shipping_address=data.shipping_address,
 			shipping_postal_code=data.shipping_postal_code,
 			shipping_city=data.shipping_city,
-			shipping_country=data.shipping_country,
+			shipping_country=data.shipping_country.upper(),
 		)
 
 		total_cents = 0
@@ -80,11 +76,11 @@ def checkout(db: Session, user_id: int, data: CheckoutRequest) -> Order:
 
 		order.total_cents = total_cents
 		db.add(order)
-		cart.items.clear()      # vide le panier (delete-orphan supprime les lignes)
+		cart.items.clear()  # vide le panier (delete-orphan supprime les lignes)
 
 		db.commit()
 		db.refresh(order)
 		return order
 	except Exception:
-		db.rollback()           # annule aussi les décrémentations de stock
+		db.rollback()  # annule aussi les décrémentations de stock
 		raise

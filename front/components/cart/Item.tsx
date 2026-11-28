@@ -6,7 +6,7 @@ import { HiOutlineTrash } from "react-icons/hi2";
 import QuantityStepper from "@/components/ui/QuantityStepper"
 import { useCartStore } from "@/stores/cart.store";
 import { formatPrice } from "@/lib/format";
-import type { CartItem } from "@/types/product";
+import type { CartItem } from "@/types/index";
 
 const Item = ({ item }: { item: CartItem }) => {
   const setQuantity = useCartStore((s) => s.setQuantity);

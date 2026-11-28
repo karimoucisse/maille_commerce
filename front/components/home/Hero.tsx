@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { HERO_IMAGE } from "@/lib/constants";
 import { products } from "@/data/products";
-import { Product } from "@/types/product";
+import { Product } from "@/types/index";
 import Link from "next/link";
 
 const Hero = () => {

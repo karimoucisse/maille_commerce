@@ -1,10 +1,9 @@
-import { Product } from "@/types/product";
+import { Product } from "@/types/index";
 
 const DESCRIPTION =
   "Bonnet en laine crocheté main, assemblé en granny squares et surmonté de petites oreilles. Une maille chaleureuse pour affronter l'hiver avec style.";
 
 const PRICE = 24.99;
-
 
 type Seed = {
   id: string;
@@ -101,7 +100,7 @@ export const products: Product[] = seeds.map((s) => ({
   image: `/product/${s.file}`,
   description: DESCRIPTION,
   featured: s.featured,
-}))
+}));
 
 export const getProductBySlug = (slug: string) =>
   products.find((p) => p.slug === slug);

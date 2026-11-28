@@ -6,7 +6,7 @@ import { useCartStore } from "@/stores/cart.store";
 import { notify } from "@/utils/notify";
 
 type Props = {
-  productId: string;
+  productId: number;
   productName: string;
 };
 
