@@ -10,7 +10,6 @@ type Props = {
 /** Autres coloris : de simples liens, donc indexables et sans JavaScript. */
 const ColorSwitcher = ({ current, siblings }: Props) => {
   if (siblings.length === 0) return null;
-  console.log(siblings);
   return (
     <div className="space-y-2">
       <p className="text-sm text-ink-soft">
